@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="mat.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Graph Plotter - Engineer's Toolkit</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+        padding: 0;
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      h1,
+      h2 {
+        text-align: center;
+        color: #bb86fc;
+      }
+      #inputForm,
+      #graphContainer {
+        background-color: #1e1e1e;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+      label,
+      input,
+      button {
+        display: block;
+        margin-bottom: 15px;
+        width: 100%;
+      }
+      input {
+        background-color: #2c2c2c;
+        border: 1px solid #3d3d3d;
+        color: #e0e0e0;
+        padding: 10px;
+        border-radius: 4px;
+      }
+      button {
+        background-color: #bb86fc;
+        color: #000;
+        border: none;
+        padding: 12px;
+        cursor: pointer;
+        font-weight: bold;
+        border-radius: 4px;
+        transition: background-color 0.3s ease;
+      }
+      button:hover {
+        background-color: #9965f4;
+      }
+      #graphCanvas {
+        background-color: #2c2c2c;
+        border: 1px solid #3d3d3d;
+        border-radius: 4px;
+      }
+      footer {
+        text-align: center;
+        margin-top: 30px;
+        color: #bb86fc;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Graph Plotter</h1>
+      <h2>Engineer's Toolkit</h2>
+      <div id="inputForm">
+        <label for="xValues">X Values (comma-separated):</label>
+        <input type="text" id="xValues" placeholder="e.g., 1, 2, 3, 4, 5" />
+        <label for="yValues">Y Values (comma-separated):</label>
+        <input type="text" id="yValues" placeholder="e.g., 2, 4, 6, 8, 10" />
+        <button onclick="plotGraph()">Plot Graph</button>
+      </div>
+      <div id="graphContainer">
+        <canvas id="graphCanvas" width="760" height="400"></canvas>
+      </div>
+      <footer>Graph Plotter made under Engineer's Toolkit</footer>
+    </div>
+
+    <script>
+      function plotGraph() {
+        const xValuesInput = document.getElementById("xValues").value;
+        const yValuesInput = document.getElementById("yValues").value;
+
+        const xValues = xValuesInput
+          .split(",")
+          .map((x) => parseFloat(x.trim()));
+        const yValues = yValuesInput
+          .split(",")
+          .map((y) => parseFloat(y.trim()));
+
+        if (xValues.length !== yValues.length) {
+          alert(
+            "Error: The number of X values must match the number of Y values."
+          );
+          return;
+        }
+
+        const canvas = document.getElementById("graphCanvas");
+        const ctx = canvas.getContext("2d");
+
+        // Clear the canvas
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Set up the coordinate system
+        const padding = 40;
+        const graphWidth = canvas.width - 2 * padding;
+        const graphHeight = canvas.height - 2 * padding;
+
+        // Find min and max values
+        const xMin = 0;
+        const xMax = Math.max(...xValues, 0);
+        const yMin = 0;
+        const yMax = Math.max(...yValues, 0);
+
+        // Calculate scale factors
+        const xScale = graphWidth / xMax;
+        const yScale = graphHeight / yMax;
+
+        // Function to convert data coordinates to canvas coordinates
+        function toCanvasCoords(x, y) {
+          return {
+            x: padding + x * xScale,
+            y: canvas.height - padding - y * yScale,
+          };
+        }
+
+        // Draw axes
+        ctx.strokeStyle = "#bb86fc";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padding, canvas.height - padding);
+        ctx.lineTo(padding, padding);
+        ctx.moveTo(padding, canvas.height - padding);
+        ctx.lineTo(canvas.width - padding, canvas.height - padding);
+        ctx.stroke();
+
+        // Draw axis labels
+        ctx.fillStyle = "#e0e0e0";
+        ctx.font = "12px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("X", canvas.width - padding, canvas.height - padding + 20);
+        ctx.textAlign = "right";
+        ctx.fillText("Y", padding - 10, padding - 10);
+
+        // Draw axis values
+        ctx.textAlign = "center";
+        for (let i = 0; i <= 5; i++) {
+          const x = (i / 5) * xMax;
+          const y = (i / 5) * yMax;
+          const xPos = toCanvasCoords(x, 0).x;
+          const yPos = toCanvasCoords(0, y).y;
+
+          ctx.fillText(x.toFixed(1), xPos, canvas.height - padding + 15);
+          ctx.fillText(y.toFixed(1), padding - 25, yPos + 5);
+        }
+
+        // Plot points and connect them with lines
+        ctx.strokeStyle = "#03dac6";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+
+        for (let i = 0; i < xValues.length; i++) {
+          const { x, y } = toCanvasCoords(xValues[i], yValues[i]);
+
+          if (i === 0) {
+            ctx.moveTo(x, y);
+          } else {
+            ctx.lineTo(x, y);
+          }
+
+          // Draw point
+          ctx.fillStyle = "#cf6679";
+          ctx.beginPath();
+          ctx.arc(x, y, 4, 0, 2 * Math.PI);
+          ctx.fill();
+
+          // Draw coordinates
+          ctx.fillStyle = "#e0e0e0";
+          ctx.fillText(`(${xValues[i]}, ${yValues[i]})`, x, y - 10);
+        }
+
+        ctx.stroke();
+      }
+    </script>
+  </body>
+</html>

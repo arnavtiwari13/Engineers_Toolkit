@@ -1,0 +1,1517 @@
+/*==================================================
+                GOOGLE FONT
+==================================================*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/*==================================================
+                    RESET
+==================================================*/
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050816;
+    color:#fff;
+    overflow-x:hidden;
+    line-height:1.6;
+}
+
+/*==================================================
+                VARIABLES
+==================================================*/
+:root{
+
+    --bg:#050816;
+
+    --card:rgba(255,255,255,.05);
+
+    --glass:rgba(255,255,255,.08);
+
+    --border:rgba(255,255,255,.12);
+
+    --primary:#00E5FF;
+
+    --secondary:#7C3AED;
+
+    --green:#00FFA3;
+
+    --text:#E5E7EB;
+
+    --muted:#94A3B8;
+
+    --shadow:0 25px 60px rgba(0,0,0,.45);
+
+}
+
+/*==================================================
+            CUSTOM SCROLLBAR
+==================================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#050816;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:linear-gradient(
+
+        #00E5FF,
+
+        #7C3AED
+
+    );
+
+    border-radius:20px;
+
+}
+
+/*==================================================
+            ANIMATED BACKGROUND
+==================================================*/
+
+.gradient-bg{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(circle at 10% 20%,rgba(0,229,255,.25),transparent 35%),
+
+    radial-gradient(circle at 90% 20%,rgba(124,58,237,.25),transparent 35%),
+
+    radial-gradient(circle at 50% 90%,rgba(0,255,163,.15),transparent 35%);
+
+    z-index:-6;
+
+}
+
+.grid-bg{
+
+    position:fixed;
+
+    inset:0;
+
+    background-image:
+
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+
+    background-size:45px 45px;
+
+    z-index:-5;
+
+}
+
+/*==================================================
+                FLOATING BLOBS
+==================================================*/
+
+.blob{
+
+    position:fixed;
+
+    border-radius:50%;
+
+    filter:blur(90px);
+
+    opacity:.45;
+
+    animation:float 16s ease-in-out infinite;
+
+    z-index:-4;
+
+}
+
+.blob1{
+
+    width:420px;
+
+    height:420px;
+
+    background:#00E5FF;
+
+    left:-150px;
+
+    top:-100px;
+
+}
+
+.blob2{
+
+    width:350px;
+
+    height:350px;
+
+    background:#7C3AED;
+
+    right:-120px;
+
+    top:220px;
+
+}
+
+.blob3{
+
+    width:320px;
+
+    height:320px;
+
+    background:#00FFA3;
+
+    bottom:-100px;
+
+    left:40%;
+
+}
+
+@keyframes float{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(50px);
+
+    }
+
+}
+
+/*==================================================
+                    NAVBAR
+==================================================*/
+
+nav{
+
+    position:fixed;
+
+    width:100%;
+
+    top:0;
+
+    left:0;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 8%;
+
+    background:rgba(0,0,0,.15);
+
+    backdrop-filter:blur(18px);
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+    z-index:1000;
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    font-size:24px;
+
+    font-weight:700;
+
+}
+
+.logo i{
+
+    color:var(--primary);
+
+    font-size:28px;
+
+}
+
+nav ul{
+
+    list-style:none;
+
+    display:flex;
+
+    gap:40px;
+
+}
+
+nav ul li a{
+
+    color:#fff;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+    font-weight:500;
+
+}
+
+nav ul li a:hover{
+
+    color:var(--primary);
+
+}
+
+.nav-btn{
+
+    text-decoration:none;
+
+    color:white;
+
+    background:linear-gradient(
+
+        135deg,
+
+        var(--primary),
+
+        var(--secondary)
+
+    );
+
+    padding:12px 28px;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.nav-btn:hover{
+
+    transform:translateY(-4px);
+
+}
+
+/*==================================================
+                    HERO
+==================================================*/
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:120px 8%;
+
+}
+
+.hero-content{
+
+    max-width:950px;
+
+}
+
+.badge{
+
+    display:inline-block;
+
+    background:rgba(255,255,255,.08);
+
+    padding:12px 25px;
+
+    border-radius:50px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    margin-bottom:35px;
+
+}
+
+.hero h1{
+
+    font-size:72px;
+
+    font-weight:800;
+
+    line-height:1.1;
+
+    margin-bottom:25px;
+
+}
+
+.hero p{
+
+    color:var(--muted);
+
+    font-size:20px;
+
+    max-width:720px;
+
+    margin:auto;
+
+    line-height:1.8;
+
+}
+
+.hero-buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:25px;
+
+    margin-top:50px;
+
+    flex-wrap:wrap;
+
+}
+
+.primary-btn,
+
+.secondary-btn{
+
+    text-decoration:none;
+
+    padding:18px 36px;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+.primary-btn{
+
+    background:linear-gradient(
+
+        135deg,
+
+        var(--primary),
+
+        var(--secondary)
+
+    );
+
+    color:white;
+
+}
+
+.primary-btn:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.secondary-btn{
+
+    border:1px solid rgba(255,255,255,.1);
+
+    background:rgba(255,255,255,.05);
+
+    color:white;
+
+}
+
+.secondary-btn:hover{
+
+    background:white;
+
+    color:black;
+
+}
+
+.hero-stats{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:70px;
+
+    margin-top:70px;
+
+    flex-wrap:wrap;
+
+}
+
+.hero-stats h2{
+
+    color:var(--primary);
+
+    font-size:42px;
+
+}
+
+.hero-stats p{
+
+    font-size:15px;
+
+    margin-top:8px;
+
+}
+/*==================================================
+                GENERAL SECTION
+==================================================*/
+
+section{
+    padding:120px 8%;
+    position:relative;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title h2{
+    font-size:52px;
+    font-weight:800;
+    margin-bottom:20px;
+    background:linear-gradient(90deg,#fff,#00E5FF);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.section-title p{
+    color:var(--muted);
+    max-width:700px;
+    margin:auto;
+    font-size:18px;
+    line-height:1.8;
+}
+
+/*==================================================
+                    FEATURES
+==================================================*/
+
+.feature-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:35px;
+
+}
+
+.feature-card{
+
+    background:var(--glass);
+
+    border:1px solid var(--border);
+
+    border-radius:25px;
+
+    padding:45px 35px;
+
+    text-align:center;
+
+    backdrop-filter:blur(20px);
+
+    transition:.45s;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.feature-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+
+        135deg,
+
+        rgba(255,255,255,.12),
+
+        transparent
+
+    );
+
+    opacity:0;
+
+    transition:.4s;
+
+}
+
+.feature-card:hover::before{
+
+    opacity:1;
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-15px);
+
+    border-color:var(--primary);
+
+    box-shadow:
+
+    0 25px 60px rgba(0,229,255,.18);
+
+}
+
+.feature-card i{
+
+    font-size:55px;
+
+    color:var(--primary);
+
+    margin-bottom:25px;
+
+    transition:.4s;
+
+}
+
+.feature-card:hover i{
+
+    transform:scale(1.15) rotate(-8deg);
+
+}
+
+.feature-card h3{
+
+    margin-bottom:15px;
+
+    font-size:28px;
+
+}
+
+.feature-card p{
+
+    color:var(--muted);
+
+    line-height:1.8;
+
+}
+
+/*==================================================
+                TOOL GRID
+==================================================*/
+
+.tool-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+    gap:35px;
+
+}
+
+.tool-card{
+
+    text-decoration:none;
+
+    color:white;
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:28px;
+
+    background:var(--glass);
+
+    border:1px solid var(--border);
+
+    padding:45px;
+
+    backdrop-filter:blur(25px);
+
+    transition:.45s;
+
+}
+
+.tool-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-120%;
+
+    left:-50%;
+
+    width:70%;
+
+    height:300%;
+
+    background:
+
+    linear-gradient(
+
+        rgba(255,255,255,.35),
+
+        transparent
+
+    );
+
+    transform:rotate(25deg);
+
+    transition:.8s;
+
+}
+
+.tool-card:hover::before{
+
+    left:150%;
+
+}
+
+.tool-card:hover{
+
+    transform:
+
+    translateY(-18px)
+
+    scale(1.03);
+
+    border-color:var(--primary);
+
+    box-shadow:
+
+    0 30px 70px rgba(0,229,255,.18);
+
+}
+
+.tool-card i{
+
+    font-size:60px;
+
+    color:var(--primary);
+
+    margin-bottom:25px;
+
+    transition:.4s;
+
+}
+
+.tool-card:hover i{
+
+    transform:rotate(-8deg) scale(1.15);
+
+}
+
+.tool-card h3{
+
+    font-size:30px;
+
+    margin-bottom:18px;
+
+}
+
+.tool-card p{
+
+    color:var(--muted);
+
+    line-height:1.8;
+
+    margin-bottom:35px;
+
+}
+
+.tool-card span{
+
+    color:var(--primary);
+
+    font-weight:700;
+
+    transition:.35s;
+
+}
+
+.tool-card:hover span{
+
+    letter-spacing:1px;
+
+}
+
+/*==================================================
+                    TECH STACK
+==================================================*/
+
+.chips{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:18px;
+
+}
+
+.chips span{
+
+    padding:14px 28px;
+
+    border-radius:50px;
+
+    background:var(--glass);
+
+    border:1px solid var(--border);
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+.chips span:hover{
+
+    background:var(--primary);
+
+    color:#050816;
+
+    transform:translateY(-5px);
+
+}
+
+/*==================================================
+                DEVELOPER
+==================================================*/
+
+.developer-card{
+
+    max-width:850px;
+
+    margin:auto;
+
+    text-align:center;
+
+    padding:60px;
+
+    border-radius:30px;
+
+    background:var(--glass);
+
+    border:1px solid var(--border);
+
+    backdrop-filter:blur(20px);
+
+}
+
+.developer-card img{
+
+    width:170px;
+
+    height:170px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:4px solid var(--primary);
+
+    margin-bottom:25px;
+
+}
+
+.developer-card h2{
+
+    font-size:42px;
+
+    margin-bottom:15px;
+
+}
+
+.developer-card h4{
+
+    color:var(--primary);
+
+    margin-bottom:25px;
+
+    font-weight:500;
+
+}
+
+.developer-card p{
+
+    color:var(--muted);
+
+    max-width:650px;
+
+    margin:auto;
+
+    line-height:1.8;
+
+}
+
+.developer-skills{
+
+    margin-top:40px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+}
+
+.developer-skills span{
+
+    padding:10px 22px;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.developer-buttons{
+
+    margin-top:45px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.developer-buttons a{
+
+    text-decoration:none;
+
+    color:white;
+
+    padding:16px 32px;
+
+    border-radius:50px;
+
+    background:linear-gradient(
+
+        135deg,
+
+        var(--primary),
+
+        var(--secondary)
+
+    );
+
+    transition:.35s;
+
+}
+
+.developer-buttons a:hover{
+
+    transform:translateY(-5px);
+
+}
+
+/*==================================================
+                    FOOTER
+==================================================*/
+
+footer{
+
+    padding:80px 20px;
+
+    text-align:center;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+}
+
+footer h2{
+
+    font-size:34px;
+
+    margin-bottom:20px;
+
+}
+
+footer p{
+
+    color:var(--muted);
+
+    margin-bottom:15px;
+
+}
+
+footer small{
+
+    color:#6B7280;
+
+}
+/*==================================================
+        PREMIUM SECTION DIVIDERS
+==================================================*/
+
+section::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:220px;
+
+    height:2px;
+
+    background:linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        var(--primary),
+
+        transparent
+
+    );
+
+    opacity:.5;
+
+}
+
+/*==================================================
+            AURORA LIGHT EFFECT
+==================================================*/
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    width:900px;
+
+    height:900px;
+
+    left:-350px;
+
+    top:-250px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(circle,
+
+    rgba(0,229,255,.25),
+
+    transparent 70%);
+
+    filter:blur(90px);
+
+    animation:aurora1 15s ease-in-out infinite alternate;
+
+    pointer-events:none;
+
+    z-index:-10;
+
+}
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    width:850px;
+
+    height:850px;
+
+    right:-320px;
+
+    bottom:-250px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(circle,
+
+    rgba(124,58,237,.22),
+
+    transparent 70%);
+
+    filter:blur(90px);
+
+    animation:aurora2 18s ease-in-out infinite alternate;
+
+    pointer-events:none;
+
+    z-index:-10;
+
+}
+
+@keyframes aurora1{
+
+0%{
+
+transform:translate(0,0) scale(1);
+
+}
+
+50%{
+
+transform:translate(180px,80px) scale(1.15);
+
+}
+
+100%{
+
+transform:translate(280px,-50px) scale(.9);
+
+}
+
+}
+
+@keyframes aurora2{
+
+0%{
+
+transform:translate(0,0) scale(1);
+
+}
+
+50%{
+
+transform:translate(-160px,-80px) scale(1.2);
+
+}
+
+100%{
+
+transform:translate(-280px,90px) scale(.95);
+
+}
+
+}
+
+/*==================================================
+            FLOATING ANIMATION
+==================================================*/
+
+.feature-card{
+
+animation:floatCard 7s ease-in-out infinite;
+
+}
+
+.tool-card{
+
+animation:floatCard 8s ease-in-out infinite;
+
+}
+
+.tool-card:nth-child(2){
+
+animation-delay:1s;
+
+}
+
+.tool-card:nth-child(3){
+
+animation-delay:2s;
+
+}
+
+.tool-card:nth-child(4){
+
+animation-delay:3s;
+
+}
+
+.tool-card:nth-child(5){
+
+animation-delay:4s;
+
+}
+
+@keyframes floatCard{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-8px);
+
+}
+
+}
+
+/*==================================================
+                GLOW BORDER
+==================================================*/
+
+.feature-card::after,
+
+.tool-card::after{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+padding:1px;
+
+border-radius:inherit;
+
+background:linear-gradient(
+
+135deg,
+
+rgba(255,255,255,.25),
+
+transparent,
+
+rgba(0,229,255,.35)
+
+);
+
+-webkit-mask:
+
+linear-gradient(#fff 0 0) content-box,
+
+linear-gradient(#fff 0 0);
+
+-webkit-mask-composite:xor;
+
+mask-composite:exclude;
+
+opacity:0;
+
+transition:.4s;
+
+pointer-events:none;
+
+}
+
+.feature-card:hover::after,
+
+.tool-card:hover::after{
+
+opacity:1;
+
+}
+
+/*==================================================
+            SHINE EFFECT
+==================================================*/
+
+.tool-card::before{
+
+content:"";
+
+position:absolute;
+
+top:-150%;
+
+left:-60%;
+
+width:60%;
+
+height:350%;
+
+background:
+
+linear-gradient(
+
+rgba(255,255,255,.45),
+
+transparent
+
+);
+
+transform:rotate(25deg);
+
+transition:.8s;
+
+}
+
+.tool-card:hover::before{
+
+left:160%;
+
+}
+
+/*==================================================
+            TITLE UNDERLINE
+==================================================*/
+
+.section-title h2{
+
+position:relative;
+
+display:inline-block;
+
+}
+
+.section-title h2::after{
+
+content:"";
+
+position:absolute;
+
+left:50%;
+
+bottom:-16px;
+
+transform:translateX(-50%);
+
+width:100px;
+
+height:4px;
+
+border-radius:20px;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+var(--primary),
+
+var(--secondary)
+
+);
+
+}
+
+/*==================================================
+            CHIP SHINE
+==================================================*/
+
+.chips span{
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.chips span::before{
+
+content:"";
+
+position:absolute;
+
+left:-120%;
+
+top:0;
+
+width:120%;
+
+height:100%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.35),
+
+transparent
+
+);
+
+transition:.7s;
+
+}
+
+.chips span:hover::before{
+
+left:150%;
+
+}
+
+/*==================================================
+            IMAGE GLOW
+==================================================*/
+
+.developer-card img{
+
+box-shadow:
+
+0 0 30px rgba(0,229,255,.35);
+
+transition:.4s;
+
+}
+
+.developer-card img:hover{
+
+transform:scale(1.05);
+
+box-shadow:
+
+0 0 45px rgba(0,229,255,.55);
+
+}
+
+/*==================================================
+            FOOTER GRADIENT
+==================================================*/
+
+footer{
+
+background:
+
+linear-gradient(
+
+180deg,
+
+transparent,
+
+rgba(255,255,255,.03)
+
+);
+
+}
+
+/*==================================================
+            SCROLL ANIMATION CLASSES
+==================================================*/
+
+.hidden{
+
+opacity:0;
+
+transform:translateY(60px);
+
+transition:1s;
+
+}
+
+.show{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+/*==================================================
+                CURSOR GLOW
+==================================================*/
+
+.cursor-glow{
+
+position:fixed;
+
+width:350px;
+
+height:350px;
+
+border-radius:50%;
+
+background:radial-gradient(circle,
+
+rgba(0,229,255,.15),
+
+transparent 70%);
+
+pointer-events:none;
+
+transform:translate(-50%,-50%);
+
+z-index:-1;
+
+transition:.08s;
+
+}
+
+/*==================================================
+                RIPPLE
+==================================================*/
+
+.primary-btn,
+.secondary-btn,
+.nav-btn,
+.developer-buttons a{
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.ripple{
+
+position:absolute;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.45);
+
+transform:scale(0);
+
+animation:ripple .6s linear;
+
+}
+
+@keyframes ripple{
+
+to{
+
+transform:scale(4);
+
+opacity:0;
+
+}
+
+}
